@@ -1,0 +1,13 @@
+{
+  "name": "roblox-branching-dialogue",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "All-ages Luau branching dialogue engine, playable sample mystery, Roblox Studio plugin, and drag-and-drop .rbxmx model kit.",
+  "scripts": {
+    "build": "node scripts/build-kit.mjs",
+    "test": "node --test tests/validate.mjs"
+  },
+  "license": "MIT",
+  "author": "Ouba Studio"
+}

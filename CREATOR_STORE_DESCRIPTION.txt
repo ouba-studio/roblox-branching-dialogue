@@ -1,0 +1,32 @@
+Ouba Branching Dialogue & Story Kit
+
+Created by Ouba Studio (MIT License)
+
+A clean, all-ages Luau dialogue engine and branching narrative starter kit for Roblox Studio creators building RPGs, cozy mysteries, visual novels, tutorials, and quest NPCs.
+
+KEY FEATURES
+- Deterministic branching dialogue graphs with zero external dependencies
+- Conditional state flags using requires, forbids, and setFlags rules
+- Per-choice callbacks and lifecycle hooks (onNodeEnter, onChoice, onFlagChanged, onComplete)
+- Speaker name and mood metadata ready for character portraits and NPC animations
+- Built-in UTF-8 typewriter helpers (pure slice helper + TextLabel MaxVisibleGraphemes animator with skip support)
+- Runtime story graph validator to catch broken node links before publishing
+- Complete playable all-ages sample mystery: "The Clocktower Key" (multiple clues and endings)
+
+WHAT IS INCLUDED IN THIS MODEL
+Inside the OubaDialogueKit folder:
+1. OubaDialogueEngine (ModuleScript) - Core branching dialogue session and typewriter module
+2. SampleMysteryStory (ModuleScript) - Playable all-ages mystery adventure ("The Clocktower Key")
+3. README (Disabled Script) - Quick-start Luau example code you can copy into a LocalScript or Script
+
+QUICK START
+1. Drag OubaDialogueKit into ReplicatedStorage.
+2. Require OubaDialogueEngine and SampleMysteryStory from your UI LocalScript or quest Script.
+3. Call OubaDialogueEngine.new(SampleMysteryStory), then session:start(), session:getAvailableChoices(), and session:choose(choiceId).
+4. Use OubaDialogueEngine.playTypewriter(textLabel, node.text) to animate dialogue lines smoothly.
+
+TAGS
+dialogue, branching story, rpg, visual novel, quest, npc, mystery, storytelling, luau, all-ages, ouba studio
+
+LICENSE
+MIT License - Free for personal and commercial Roblox experiences. Attributed to Ouba Studio.

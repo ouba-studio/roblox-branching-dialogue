@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roblox Branching Dialogue Kit | Ouba Studio (MIT)</title>
+  <meta name="description" content="All-ages Luau branching dialogue engine, playable sample mystery, Studio toolbar plugin, and drag-and-drop .rbxmx model for Roblox Studio creators." />
+  <style>
+    :root {
+      --bg: #0e131a;
+      --card: #161f2b;
+      --border: #263549;
+      --text: #f1f5f9;
+      --muted: #9fb0c7;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--accent-2);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin: 14px 0 12px;
+      line-height: 1.15;
+    }
+    p.lead {
+      font-size: 1.125rem;
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0 0 28px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--card);
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: #07131d;
+      border-color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin: 28px 0;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      color: var(--accent);
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    pre {
+      background: #0a0e14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+      color: #dbeafe;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="badge">All-Ages | Luau | MIT Open Source</span>
+    <h1>Roblox Branching Dialogue Kit</h1>
+    <p class="lead">
+      Drop-in Luau branching narrative engine, playable all-ages mystery adventure ("The Clocktower Key"), one-click Roblox Studio plugin, and drag-and-drop <code>.rbxmx</code> model for RPGs, visual novels, and quest NPCs.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/ouba-studio/roblox-branching-dialogue/releases/latest">Download .rbxmx &amp; Release ZIP</a>
+      <a class="btn" href="https://github.com/ouba-studio/roblox-branching-dialogue">GitHub Repository</a>
+      <a class="btn" href="https://www.ouba.art/labs">More Free Story Tools at Ouba Labs</a>
+    </div>
+
+    <section class="grid">
+      <article class="card">
+        <h2>OubaDialogueEngine.luau</h2>
+        <p>Deterministic node playback, conditional state flags (requires / forbids / setFlags), choice callbacks, speaker mood metadata, graph validation, and UTF-8 typewriter helpers.</p>
+      </article>
+      <article class="card">
+        <h2>The Clocktower Key</h2>
+        <p>Complete all-ages playable mystery sample featuring 11 interconnected scenes, clue flags, conditional deductions, and two distinct endings ready to test in Studio.</p>
+      </article>
+      <article class="card">
+        <h2>Studio Plugin &amp; .rbxmx</h2>
+        <p>Drag <code>OubaBranchingDialogueKit.rbxmx</code> directly into Studio or click once on the Ouba Studio toolbar plugin to install the starter kit into ReplicatedStorage.</p>
+      </article>
+    </section>
+
+    <pre><code>local Kit = game:GetService("ReplicatedStorage"):WaitForChild("OubaDialogueKit")
+local DialogueEngine = require(Kit:WaitForChild("OubaDialogueEngine"))
+local SampleStory = require(Kit:WaitForChild("SampleMysteryStory"))
+
+local session = DialogueEngine.new(SampleStory)
+local node = session:start()
+print(node.speaker, node.mood, node.text)</code></pre>
+
+    <footer>
+      <span>Created by Ouba Studio under the MIT License.</span>
+      <span><a href="https://www.ouba.art/labs">ouba.art/labs</a> | <a href="https://github.com/ouba-studio/roblox-branching-dialogue">GitHub</a></span>
+    </footer>
+  </main>
+</body>
+</html>
